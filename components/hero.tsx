@@ -123,7 +123,7 @@ export function Hero() {
           >
             CO-FOUNDER · H1T MICRO{" "}
             <span className="text-accent">
-              <CountUp to={1600} suffix="+" /> USERS
+              <CountUp to={2300} suffix="+" /> USERS
             </span>
             <ArrowUpRight className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
           </motion.a>
@@ -138,7 +138,7 @@ export function Hero() {
         <span>Solution Architect · Backend</span>
         <span className="inline-flex items-center gap-1.5 border-t border-border pt-2 text-muted-foreground">
           <span className="h-2 w-2 rounded-full bg-[#1f8a3b]" />
-          Scaling · 1.6K+ users
+          Growing · 2.3K+ users
         </span>
       </motion.div>
 

@@ -56,16 +56,16 @@ export const projects: Project[] = [
     category: "STARTUP / NUTRITION PLATFORM",
     year: "Live",
     description:
-      "A nutrition and micronutrient platform live at lehongkhanh.vn, co-founded with Hào. I designed the system architecture and technology stack, deployed it to production, and now own the backend as it scales past 1,600+ users.",
+      "A nutrition and micronutrient platform live at lehongkhanh.vn, co-founded with Hào. I designed the system architecture and technology stack, deployed it to production, and now own the backend as it keeps growing past 2,300+ users.",
     tech: ["Next.js", "Go", "Supabase", "PostgreSQL"],
     link: "https://lehongkhanh.vn",
     highlighted: true,
     role: "Co-Founder / Solution Architect & Backend Engineer",
-    proof: "1,600+ users",
+    proof: "2,300+ users",
     recruiterTakeaway: "Designed and deployed a production platform that is now scaling with real users.",
     stage: "scaling",
     kpis: {
-      users: "1,600+ users",
+      users: "2,300+ users",
       launchTime: "Live",
       coreImpact: "Nutrition tracking in production",
       performance: "Backend scaling",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     caseStudy: {
       problem: "People need a simple way to track nutrition and micronutrients in their daily diet.",
       build: "Designed the system architecture and stack (Next.js, Go, Supabase, PostgreSQL) and deployed it to production at lehongkhanh.vn.",
-      result: "Live in production and scaling past 1,600+ users.",
+      result: "Live in production and still growing past 2,300+ users.",
     },
   },
   {
