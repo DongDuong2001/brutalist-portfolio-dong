@@ -1,3 +1,5 @@
+import { ScrollReveal } from "@/components/ui/scroll-reveal"
+
 const stack = [
   ["Next.js", "framework"],
   ["TypeScript", "language"],
@@ -22,8 +24,10 @@ export function Skills() {
     <section id="technical-skills" className="scroll-mt-16 px-4 pb-24 pt-36 md:px-14">
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-end justify-between gap-8">
         <h2 className="leading-[0.88]">
-          <span className="block text-[clamp(52px,6vw,96px)] font-black tracking-tighter">STACK</span>
-          <span className="block text-[clamp(52px,6vw,96px)] font-light tracking-tighter">&amp; TOOLS</span>
+          <ScrollReveal className="text-[clamp(52px,6vw,96px)] font-black tracking-tighter">STACK</ScrollReveal>
+          <ScrollReveal delay={0.08} className="text-[clamp(52px,6vw,96px)] font-light tracking-tighter">
+            &amp; TOOLS
+          </ScrollReveal>
         </h2>
         <p className="max-w-[340px] text-sm leading-relaxed text-muted-foreground">
           Technologies I use across shipped products, hackathons and side projects — chosen for reliability first.

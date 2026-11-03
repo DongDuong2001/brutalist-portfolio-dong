@@ -4,6 +4,8 @@ import { useEffect, useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { projects, slugifyProjectTitle, type Project } from "@/data/projects"
+import { FadeInItem, FadeInStagger } from "@/components/ui/fade-in"
+import { ScrollReveal } from "@/components/ui/scroll-reveal"
 
 const INITIAL_COUNT = 12
 
@@ -49,22 +51,22 @@ export function Projects() {
       <div className="flex flex-wrap items-end justify-between gap-6 border-b border-line-dark px-4 pb-14 pt-24 md:px-14">
         <h2 className="leading-[0.85]">
           <span className="mb-3.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-mist">Selected work</span>
-          <span className="block text-[clamp(56px,7vw,112px)] font-black tracking-tighter">PROJECTS</span>
+          <ScrollReveal className="text-[clamp(56px,7vw,112px)] font-black tracking-tighter">PROJECTS</ScrollReveal>
         </h2>
         <p className="max-w-[360px] text-sm leading-relaxed text-mist">
           From nutrition platforms to developer tooling — every build has a problem, an architecture and a result.
         </p>
       </div>
 
-      <div className="stagger grid grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] gap-4 px-4 pb-20 pt-10 md:px-14">
+      <FadeInStagger className="stagger grid grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] gap-4 px-4 pb-20 pt-10 md:px-14">
         {visibleProjects.map((project, index) => {
           const slug = slugifyProjectTitle(project.title)
           return (
+            <FadeInItem key={project.title}>
             <a
-              key={project.title}
               id={`project-${slug}`}
               href={`/projects/${slug}`}
-              className="group flex aspect-square flex-col justify-between rounded-lg border border-line-dark bg-ink-2 p-4 transition-colors hover:border-accent"
+              className="group flex aspect-square flex-col justify-between rounded-lg border border-line-dark bg-ink-2 p-4 transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-accent"
             >
               <span className="flex justify-between gap-2 text-[10px] font-bold uppercase tracking-widest text-mist">
                 <span>{String(index + 1).padStart(2, "0")}</span>
@@ -81,9 +83,10 @@ export function Projects() {
                 <span className="shrink-0 text-[11px] font-extrabold text-accent">{projectYear(project)}</span>
               </span>
             </a>
+            </FadeInItem>
           )
         })}
-      </div>
+      </FadeInStagger>
 
       {projects.length > INITIAL_COUNT && (
         <div className="flex flex-col items-center gap-5 px-4 pt-10 text-center">

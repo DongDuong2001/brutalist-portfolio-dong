@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 
+import { ScrollReveal } from "@/components/ui/scroll-reveal"
+
 const socials = [
   { label: "GITHUB", href: "https://github.com/DongDuong2001" },
   { label: "LINKEDIN", href: "https://www.linkedin.com/in/duong-phu-dong/" },
@@ -38,9 +40,12 @@ export function Footer() {
         <div aria-hidden="true" className="absolute -top-[38px] left-1/2 h-10 w-[min(360px,60%)] -translate-x-1/2 rounded-t-[40px] bg-ink" />
 
         <h2 className="text-center text-[clamp(44px,6.4vw,100px)] font-black leading-[0.92] tracking-[-0.045em]">
-          ALWAYS <span className={accentWord}>shipping</span>
-          <br />
-          THE <span className={accentWord}>next</span> BUILD.
+          <ScrollReveal>
+            ALWAYS <span className={accentWord}>shipping</span>
+          </ScrollReveal>
+          <ScrollReveal delay={0.1}>
+            THE <span className={accentWord}>next</span> BUILD.
+          </ScrollReveal>
         </h2>
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-10">

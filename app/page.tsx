@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { MotionConfig } from "framer-motion"
 import { Hero } from "@/components/hero"
 import { Manifesto } from "@/components/manifesto"
 import { About } from "@/components/about"
@@ -67,6 +68,7 @@ export default function Home() {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground selection:bg-accent selection:text-accent-foreground">
       <SideNavigation sections={sections} activeIndex={activeIndex} onNavigate={navigateTo} />
 
@@ -85,5 +87,6 @@ export default function Home() {
 
       <CommandPalette sections={sections} onNavigate={navigateTo} />
     </div>
+    </MotionConfig>
   )
 }

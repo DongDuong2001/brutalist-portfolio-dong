@@ -1,8 +1,10 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion"
 import { Download } from "lucide-react"
+
+import { DURATION, EASE_OUT } from "@/lib/motion"
 
 interface Section {
   id: string
@@ -17,6 +19,14 @@ interface SideNavigationProps {
 
 export function SideNavigation({ sections, activeIndex, onNavigate }: SideNavigationProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const { scrollY, scrollYProgress } = useScroll()
+
+  // Hide while scrolling down past the hero, show again on any upward scroll
+  useMotionValueEvent(scrollY, "change", (current) => {
+    const previous = scrollY.getPrevious() ?? 0
+    setHidden(current > previous && current > 160)
+  })
 
   const handleNavigate = (index: number) => {
     setMenuOpen(false)
@@ -33,20 +43,54 @@ export function SideNavigation({ sections, activeIndex, onNavigate }: SideNaviga
   }, [menuOpen])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-background/85 backdrop-blur-md">
+    <motion.header
+      className="fixed inset-x-0 top-0 z-50 bg-background/85 backdrop-blur-md"
+      animate={{ y: hidden && !menuOpen ? "-100%" : "0%" }}
+      transition={{ duration: hidden ? 0.25 : 0.4, ease: EASE_OUT }}
+      // Keyboard users tabbing into a hidden header must be able to see it
+      onFocus={() => setHidden(false)}
+    >
       <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-14">
         <button
           type="button"
           onClick={() => handleNavigate(0)}
-          className="flex cursor-pointer flex-col items-start leading-[0.9] text-foreground"
+          className="flex min-h-11 cursor-pointer flex-col items-start justify-center leading-[0.9] text-foreground"
           aria-label="Back to top"
         >
           <span className="font-mono text-[15px] font-medium tracking-wide">duong.phu</span>
           <span className="text-[27px] font-black tracking-tighter">DONG</span>
         </button>
 
+        {/* Desktop: sections always visible, amber underline follows the active one */}
+        <nav aria-label="Sections" className="hidden items-center gap-1 lg:flex">
+          {sections.slice(1).map((section, i) => {
+            const index = i + 1
+            const active = activeIndex === index
+            return (
+              <button
+                key={section.id}
+                type="button"
+                onClick={() => handleNavigate(index)}
+                aria-current={active ? "true" : undefined}
+                className={`relative min-h-11 cursor-pointer px-3 text-xs font-extrabold tracking-[0.08em] transition-colors ${
+                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {section.label}
+                {active && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    className="absolute inset-x-3 bottom-1.5 h-[3px] rounded-full bg-accent"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
+              </button>
+            )
+          })}
+        </nav>
+
         <div className="flex items-center gap-2.5">
-          <span className="hidden min-h-11 items-center gap-2 rounded-md border border-border px-3.5 text-xs font-bold text-muted-foreground sm:inline-flex">
+          <span className="hidden min-h-11 items-center gap-2 rounded-md border border-border px-3.5 text-xs font-bold text-muted-foreground sm:inline-flex lg:hidden xl:inline-flex">
             <span className="h-2 w-2 rounded-full bg-[#1f8a3b]" />
             Available for work
           </span>
@@ -60,7 +104,7 @@ export function SideNavigation({ sections, activeIndex, onNavigate }: SideNaviga
             RESUME
           </a>
 
-          <div className="relative">
+          <div className="relative lg:hidden">
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
@@ -91,15 +135,14 @@ export function SideNavigation({ sections, activeIndex, onNavigate }: SideNaviga
                     onClick={() => setMenuOpen(false)}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
+                    exit={{ opacity: 0, transition: { duration: DURATION.exit } }}
                   />
                   <motion.nav
                     aria-label="Sections"
-                    className="absolute right-0 z-50 mt-2 w-60 overflow-hidden rounded-lg bg-ink text-[#e6edf3] shadow-2xl"
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.15 }}
+                    className="absolute right-0 z-50 mt-2 w-60 origin-top-right overflow-hidden rounded-lg bg-ink text-[#e6edf3] shadow-2xl"
+                    initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.25, ease: EASE_OUT } }}
+                    exit={{ opacity: 0, y: -6, scale: 0.98, transition: { duration: DURATION.exit } }}
                   >
                     {sections.map((section, index) => (
                       <button
@@ -121,6 +164,9 @@ export function SideNavigation({ sections, activeIndex, onNavigate }: SideNaviga
           </div>
         </div>
       </div>
-    </header>
+
+      {/* Reading progress */}
+      <motion.div aria-hidden="true" className="h-[2px] origin-left bg-accent" style={{ scaleX: scrollYProgress }} />
+    </motion.header>
   )
 }

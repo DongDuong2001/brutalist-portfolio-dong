@@ -119,6 +119,25 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Anchor links glide to sections and stop below the fixed header */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Two-tone focus ring: ink outline + amber halo, visible on both paper and ink sections */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--accent);
+  }
 }
 
 @layer utilities {
@@ -1233,7 +1252,8 @@
   .marquee-right { animation-duration: 160s; }
 }
 
-/* Staggered project grid: every other card drops down on wide screens */
+/* Staggered project grid: every other card drops down on wide screens.
+   Uses the standalone `translate` property so framer-motion's entrance transform doesn't overwrite it. */
 @media (min-width: 721px) {
-  .stagger > :nth-child(4n + 2), .stagger > :nth-child(4n + 4) { transform: translateY(72px); }
+  .stagger > :nth-child(4n + 2), .stagger > :nth-child(4n + 4) { translate: 0 72px; }
 }

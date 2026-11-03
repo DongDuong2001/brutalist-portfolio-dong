@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 
+import { CountUp } from "@/components/ui/count-up"
+
 const disciplines = [
   {
     href: "#projects",
@@ -26,7 +28,9 @@ export function Disciplines() {
         rel="noopener noreferrer"
         className="absolute -right-[100px] top-1/2 hidden h-[380px] w-[380px] -translate-y-1/2 flex-col justify-center gap-1.5 rounded-full bg-ink pl-14 text-[#e6edf3] xl:flex"
       >
-        <span className="text-[72px] font-black leading-[0.9] tracking-tighter text-accent">1.6K+</span>
+        <span className="text-[72px] font-black leading-[0.9] tracking-tighter text-accent">
+          <CountUp to={1600} suffix="+" />
+        </span>
         <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-mist">Users on H1T Micro ↗</span>
       </a>
 

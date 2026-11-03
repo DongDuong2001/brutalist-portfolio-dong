@@ -5,6 +5,7 @@ import type React from "react"
 import { ArrowUpRight } from "lucide-react"
 import { useState, useRef } from "react"
 import { PlugConnectedIcon } from "@/components/ui/plug-connected-icon"
+import { ScrollReveal } from "@/components/ui/scroll-reveal"
 import type { AnimatedIconHandle } from "@/components/ui/types"
 
 type ContactLink = {
@@ -25,7 +26,7 @@ const links: ContactLink[] = [
 
 const inputClass =
   "w-full rounded-md border border-border bg-card px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
-const labelClass = "mb-1.5 block text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground"
+const labelClass = "mb-1.5 block text-[10px] font-bold uppercase tracking-[0.12em] text-mist"
 
 export function Contact() {
   const plugIconRef = useRef<AnimatedIconHandle>(null)
@@ -78,8 +79,10 @@ export function Contact() {
       <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <h2 className="leading-[0.88]">
-            <span className="block text-[clamp(52px,6vw,96px)] font-light tracking-tighter">GET IN</span>
-            <span className="block text-[clamp(52px,6vw,96px)] font-black tracking-tighter">TOUCH</span>
+            <ScrollReveal className="text-[clamp(52px,6vw,96px)] font-light tracking-tighter">GET IN</ScrollReveal>
+            <ScrollReveal delay={0.08} className="text-[clamp(52px,6vw,96px)] font-black tracking-tighter">
+              TOUCH
+            </ScrollReveal>
           </h2>
           <p className="mt-6 max-w-[380px] text-sm leading-relaxed text-muted-foreground">
             Fast paths for recruiters and collaborators. LinkedIn and email are the cleanest ways to start a conversation.
