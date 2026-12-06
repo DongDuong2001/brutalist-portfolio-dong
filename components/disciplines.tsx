@@ -15,7 +15,7 @@ const disciplines = [
 
 export function Disciplines() {
   return (
-    <section className="flex flex-wrap items-center justify-center gap-[clamp(32px,6vw,96px)] border-t border-[#d3d9e0] px-4 py-28 md:px-14">
+    <section className="flex flex-wrap items-center justify-center gap-[clamp(32px,6vw,96px)] border-t border-border px-4 py-28 md:px-14">
       {disciplines.map(({ href, top, copy }) => (
         <a key={top} href={href} className="flex max-w-[280px] flex-col items-center gap-3.5 text-center text-foreground">
           <span className="leading-[0.9]">
@@ -23,7 +23,7 @@ export function Disciplines() {
             <span className="block text-[clamp(56px,6.4vw,96px)] font-black tracking-tighter">END</span>
           </span>
           <span className="text-[13px] leading-normal text-muted-foreground">{copy}</span>
-          <span className="flex h-11 w-11 items-center justify-center rounded-md bg-accent text-accent-foreground">
+          <span className="chamfer flex h-11 w-11 items-center justify-center bg-accent text-accent-foreground">
             <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
           </span>
         </a>
