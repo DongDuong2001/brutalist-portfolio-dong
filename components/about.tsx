@@ -12,7 +12,7 @@ const facts = [
         <a href="https://lehongkhanh.vn" target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-2 hover:underline">
           H1T Micro
         </a>{" "}
-        — Solution Architect &amp; Backend Engineer, built with Hào, growing past 2,300+ users
+        — Backend Developer, built with Hào, nearly 3,000 users and growing
       </>
     ),
   },

@@ -5,8 +5,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 
 import { EASE_OUT } from "@/lib/motion"
 
-/** 1600 -> "1.6K", 950 -> "950" */
-export const compactNumber = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(Math.round(n)))
+/** 1600 -> "1.6K", 3000 -> "3K", 950 -> "950" */
+export const compactNumber = (n: number) => (n >= 1000 ? `${+(n / 1000).toFixed(1)}K` : String(Math.round(n)))
 
 /** Counts up to `to` the first time it scrolls into view. Server HTML and screen readers get the final value. */
 export function CountUp({ to, suffix = "", duration = 1.6 }: { to: number; suffix?: string; duration?: number }) {
