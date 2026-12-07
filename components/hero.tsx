@@ -107,7 +107,7 @@ export function Hero() {
         >
           <div aria-hidden="true" className="brackets absolute -inset-4" />
           <div className="aspect-square w-[clamp(220px,30vw,400px)] overflow-hidden rounded-full border-[1.5px] border-accent bg-ink shadow-[0_0_80px_-20px_rgba(255,31,61,0.45)]">
-            <img src="/logo_banner/DuongPhuDong_Logo.jpg" alt="Duong Phu Dong logo" className="h-full w-full object-cover" />
+            <img src="/logo_banner/DuongPhuDong_Avatar.webp" alt="Illustrated portrait of Duong Phu Dong" className="h-full w-full object-cover" />
           </div>
         </motion.div>
         <h1 className="glitch text-balance text-center text-[clamp(13px,1.2vw,16px)] font-extrabold uppercase tracking-[0.14em]">

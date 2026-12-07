@@ -68,7 +68,7 @@ export function Footer() {
           </nav>
 
           <div className="aspect-square w-[clamp(160px,18vw,240px)] overflow-hidden rounded-full border border-accent/60">
-            <img src="/logo_banner/DuongPhuDong_Logo.jpg" alt="" className="h-full w-full object-cover" />
+            <img src="/logo_banner/DuongPhuDong_Avatar.webp" alt="" className="h-full w-full object-cover" />
           </div>
 
           <nav aria-label="Follow" className="flex flex-col gap-1 text-right text-[22px] font-black leading-[1.1] tracking-tight">
