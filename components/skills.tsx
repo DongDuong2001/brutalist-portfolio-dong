@@ -2,8 +2,12 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal"
 
 const stack = [
   ["Next.js", "framework"],
+  ["Svelte", "framework"],
   ["TypeScript", "language"],
   ["Go", "language"],
+  ["Rust", "language"],
+  ["Kotlin", "language"],
+  ["Flutter", "mobile"],
   ["Python", "language"],
   ["FastAPI", "backend"],
   ["Express.js", "backend"],
@@ -17,6 +21,8 @@ const stack = [
   ["Gemma / HF", "side projects"],
   ["C4 Modeling", "architecture"],
   ["OAuth & JWT", "security"],
+  ["DevOps", "learning"],
+  ["Security", "learning"],
 ]
 
 export function Skills() {
