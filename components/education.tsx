@@ -25,7 +25,7 @@ export function Education() {
       <div className="mx-auto max-w-[1240px]">
         <h2 className="mb-14 leading-[0.88]">
           <span className="file-label mb-3.5">
-            04 // Education <span className="font-jp text-accent">学歴</span>
+            05 // Education <span className="font-jp text-accent">学歴</span>
           </span>
           <ScrollReveal className="text-[clamp(52px,6vw,96px)] font-light tracking-tighter">ACADEMIC</ScrollReveal>
           <ScrollReveal delay={0.08} className="text-[clamp(52px,6vw,96px)] font-black tracking-tighter">
