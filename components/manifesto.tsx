@@ -1,6 +1,5 @@
-import { projects } from "@/data/projects"
-
-const shippedCount = projects.filter((project) => project.stage !== "now-building").length
+// Matches the 5 cards in projects.tsx plus the two builds in progress (Snippy, KeebCraft)
+const projectsLine = "5 CORE PROJECTS · 2 IN PROGRESS"
 
 const accentWord = "font-mono font-bold lowercase tracking-[-0.06em] text-accent"
 
@@ -28,11 +27,11 @@ export function Manifesto() {
         </p>
         <div className="flex flex-col gap-1.5 leading-[0.98]">
           <MarqueeRow
-            items={["reliable by design", "built to scale"]}
+            items={["fast · light", "safe for clients"]}
             className="marquee-left font-mono text-[clamp(48px,7vw,108px)] font-bold tracking-[-0.04em] text-accent"
           />
           <MarqueeRow
-            items={["SOFTWARE ENGINEER · HCMC", `${shippedCount} PROJECTS SHIPPED`]}
+            items={["SOFTWARE ENGINEER · HCMC", projectsLine]}
             className="marquee-right text-[clamp(60px,8.5vw,132px)] font-black tracking-[-0.04em]"
           />
         </div>
@@ -40,9 +39,9 @@ export function Manifesto() {
 
       <div className="px-4 pb-40 pt-10 md:px-14">
         <p className="mx-auto max-w-[1180px] text-center text-[clamp(40px,6.2vw,94px)] font-black uppercase leading-[0.98] tracking-[-0.035em]">
-          <span className={accentWord}>architecting</span> resilient APIs, shipping{" "}
-          <span className={accentWord}>products</span>, scaling them for{" "}
-          <span className={accentWord}>real users</span>.
+          I build software that is <span className={accentWord}>fast</span>, <span className={accentWord}>lean</span> and{" "}
+          <span className={accentWord}>safe</span> for the people who rely on it. Practical first, nothing{" "}
+          <span className={accentWord}>extra</span>.
         </p>
       </div>
     </section>
