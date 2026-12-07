@@ -80,7 +80,7 @@ export function Contact() {
         <div>
           <h2 className="leading-[0.88]">
             <span className="file-label mb-3.5">
-              05 // Contact <span className="font-jp text-accent">連絡</span>
+              06 // Contact <span className="font-jp text-accent">連絡</span>
             </span>
             <ScrollReveal className="text-[clamp(52px,6vw,96px)] font-light tracking-tighter">GET IN</ScrollReveal>
             <ScrollReveal delay={0.08} className="text-[clamp(52px,6vw,96px)] font-black tracking-tighter">
