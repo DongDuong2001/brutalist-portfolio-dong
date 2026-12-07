@@ -7,6 +7,7 @@ import { Manifesto } from "@/components/manifesto"
 import { About } from "@/components/about"
 import { Disciplines } from "@/components/disciplines"
 import { Projects } from "@/components/projects"
+import { Timeline } from "@/components/timeline"
 import { Education } from "@/components/education"
 import { Contact } from "@/components/contact"
 import { Skills } from "@/components/skills"
@@ -18,8 +19,9 @@ const sections = [
   { id: "home", label: "HOME", shortcut: "01" },
   { id: "projects", label: "PROJECTS", shortcut: "02" },
   { id: "technical-skills", label: "TECHNICAL SKILLS", shortcut: "03" },
-  { id: "education", label: "EDUCATION", shortcut: "04" },
-  { id: "contact", label: "CONTACT", shortcut: "05" },
+  { id: "timeline", label: "TIMELINE", shortcut: "04" },
+  { id: "education", label: "EDUCATION", shortcut: "05" },
+  { id: "contact", label: "CONTACT", shortcut: "06" },
 ]
 
 export default function Home() {
@@ -79,6 +81,7 @@ export default function Home() {
         <Disciplines />
         <Projects />
         <Skills />
+        <Timeline />
         <Education />
         <Contact />
       </main>
