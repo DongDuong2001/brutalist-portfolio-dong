@@ -148,7 +148,9 @@ export function Hero() {
         className="absolute bottom-12 left-4 hidden w-[190px] flex-col gap-2 border border-border border-t-2 border-t-accent bg-background/90 p-3 font-mono text-[10px] font-bold uppercase tracking-[0.08em] md:left-14 md:flex"
       >
         <span className="text-muted-foreground">Now building</span>
-        <span className="font-sans text-base font-black tracking-tight">H1T MICRO</span>
+        <a href="https://lehongkhanh.vn" target="_blank" rel="noopener noreferrer" className="font-sans text-base font-black tracking-tight hover:text-accent">
+          H1T MICRO
+        </a>
         <span>Backend Developer</span>
         <span className="inline-flex items-center gap-1.5 border-t border-border pt-2 text-muted-foreground">
           <span className="signal" aria-hidden="true" />
