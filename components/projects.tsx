@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { projects, slugifyProjectTitle, type Project } from "@/data/projects"
@@ -9,7 +9,7 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal"
 import { DURATION, EASE_OUT, STAGGER } from "@/lib/motion"
 
 // The big, current builds in display order, each with the word set large on its card.
-// The first one is the wide lead card. Everything else goes to the archive list.
+// The first one is the wide lead card.
 const FEATURED = [
   { title: "3BCAD", mark: "3BCAD" },
   { title: "H1T MICRO", mark: "H1T" },
@@ -24,7 +24,6 @@ const featured = FEATURED.map(({ title, mark }) => {
   if (!project) throw new Error(`Featured project not found in data/projects.ts: ${title}`)
   return { project, mark }
 })
-const archive = projects.filter((project) => !FEATURED.some((f) => f.title === project.title))
 
 const projectStatus = (project: Project) => {
   if (project.stage === "now-building") return "building"
@@ -35,20 +34,16 @@ const projectStatus = (project: Project) => {
 const projectYear = (project: Project) => project.year.match(/\d{4}/)?.[0] ?? project.year
 
 export function Projects() {
-  const [showArchive, setShowArchive] = useState(false)
-
-  // Command palette (Ctrl+K) asks to reveal a project by title; archived ones need the list open first
+  // Command palette (Ctrl+K) asks to reveal a project by title; projects without a card here open their own page
   useEffect(() => {
     const handleOpenProject = (event: Event) => {
       const detail = (event as CustomEvent<{ title?: string }>).detail
       if (!detail?.title) return
 
-      setShowArchive(true)
-      requestAnimationFrame(() => {
-        document
-          .getElementById(`project-${slugifyProjectTitle(detail.title!)}`)
-          ?.scrollIntoView({ behavior: "smooth", block: "center" })
-      })
+      const slug = slugifyProjectTitle(detail.title)
+      const card = document.getElementById(`project-${slug}`)
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" })
+      else window.location.assign(`/projects/${slug}`)
     }
 
     window.addEventListener("portfolio:open-project", handleOpenProject)
@@ -67,7 +62,7 @@ export function Projects() {
           </ScrollReveal>
         </h2>
         <p className="max-w-[360px] text-sm leading-relaxed text-mist">
-          What I&apos;m building now at Three Bugs Studio and H1T MICRO. Earlier work sits in the archive below.
+          What I&apos;m building now at Three Bugs Studio and H1T MICRO.
         </p>
       </div>
 
@@ -133,45 +128,6 @@ export function Projects() {
         })}
       </motion.ul>
 
-      <div className="px-4 pt-16 md:px-14">
-        <button
-          type="button"
-          onClick={() => setShowArchive((open) => !open)}
-          aria-expanded={showArchive}
-          aria-controls="project-archive"
-          className="flex w-full cursor-pointer items-center justify-between gap-4 border-y border-line-dark py-4 text-left transition-colors hover:text-accent"
-        >
-          <span className="file-label">
-            Archive <span className="font-jp text-accent">保管</span>
-          </span>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
-            {showArchive ? "Hide" : `${archive.length} more projects`} {showArchive ? "−" : "+"}
-          </span>
-        </button>
-
-        {showArchive && (
-          <ul id="project-archive" className="font-mono text-[12px]">
-            {archive.map((project, index) => {
-              const slug = slugifyProjectTitle(project.title)
-              return (
-                <li key={project.title}>
-                  <a
-                    id={`project-${slug}`}
-                    href={`/projects/${slug}`}
-                    className="grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-3 border-b border-line-dark py-3 transition-colors hover:bg-[#1a0a0d] hover:text-accent md:grid-cols-[2.5rem_1.2fr_1fr_5rem_5.5rem]"
-                  >
-                    <span className="text-mist">A-{String(index + 1).padStart(2, "0")}</span>
-                    <span className="font-sans text-sm font-extrabold tracking-tight">{project.title}</span>
-                    <span className="hidden truncate uppercase tracking-[0.08em] text-mist md:block">{project.category}</span>
-                    <span className="text-right text-mist md:text-left">{projectYear(project)}</span>
-                    <span className="hidden text-right uppercase tracking-[0.1em] text-mist md:block">{projectStatus(project)}</span>
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        )}
-      </div>
     </section>
   )
 }
