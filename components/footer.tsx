@@ -14,6 +14,7 @@ const pages = [
   { label: "SKILLS", href: "#technical-skills" },
   { label: "EDUCATION", href: "#education" },
   { label: "CONTACT", href: "#contact" },
+  { label: "DEVLOG", href: "/devlog" },
 ]
 
 const accentWord = "font-mono font-bold lowercase tracking-[-0.07em] text-accent"

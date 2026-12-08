@@ -1,0 +1,33 @@
+name: Update GitHub Wrapped
+
+on:
+  schedule:
+    - cron: "0 18 * * *" # 01:00 in Ho Chi Minh City
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: github-wrapped
+
+jobs:
+  update:
+    # GitHub-hosted on purpose: this repo is public, so no self-hosted runner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/github-wrapped.mjs
+        env:
+          # Optional read-only token so private-repo languages are counted too
+          GH_TOKEN: ${{ secrets.WRAPPED_TOKEN }}
+          REST_TOKEN: ${{ github.token }}
+      - name: Commit if the numbers changed
+        run: |
+          git diff --quiet -- data/github-wrapped.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(github): refresh Wrapped numbers" data/github-wrapped.json
+          git push

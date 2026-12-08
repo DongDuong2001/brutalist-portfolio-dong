@@ -3,7 +3,7 @@
 // Run: node scripts/github-wrapped.mjs
 import assert from "node:assert"
 import { execFileSync } from "node:child_process"
-import { writeFileSync } from "node:fs"
+import { readFileSync, writeFileSync } from "node:fs"
 
 const USER = "DongDuong2001"
 const FIRST_YEAR = 2023
@@ -13,8 +13,13 @@ const NOT_CLAIMED = new Set(["Dockerfile", "Makefile", "Mako", "Objective-C", "S
 const thisYear = new Date().getFullYear()
 const today = new Date().toISOString().slice(0, 10)
 
+const previous = JSON.parse(readFileSync("data/github-wrapped.json", "utf8"))
+
 const get = async (url) => {
-  const res = await fetch(url, { headers: { "User-Agent": "github-wrapped-script" } })
+  const headers = { "User-Agent": "github-wrapped-script" }
+  // Shared CI addresses hit the anonymous API limit; the token goes to api.github.com only
+  if (process.env.REST_TOKEN && url.startsWith("https://api.github.com/")) headers.Authorization = `Bearer ${process.env.REST_TOKEN}`
+  const res = await fetch(url, { headers })
   if (!res.ok) throw new Error(`${res.status} ${url}`)
   return res
 }
@@ -49,6 +54,18 @@ function allLanguages(year) {
   return Object.keys(sizes).filter((name) => !NOT_CLAIMED.has(name)).sort((a, b) => sizes[b] - sizes[a])
 }
 
+// Never shrinks: a missing or narrower token must not erase languages already recorded for that year
+function languagesUsed(year) {
+  const known = previous.years.find((y) => y.year === year && y.allUsed)?.languages ?? []
+  let found = []
+  try {
+    found = allLanguages(year)
+  } catch {
+    console.warn(`${year}: could not read private repos, keeping the saved language list`)
+  }
+  return [...new Set([...found, ...known])].filter((name) => !NOT_CLAIMED.has(name))
+}
+
 const years = []
 for (let year = thisYear; year >= FIRST_YEAR; year--) {
   const html = await (await get(`https://github.com/users/${USER}/contributions?from=${year}-01-01&to=${year}-12-31`)).text()
@@ -76,7 +93,7 @@ for (let year = thisYear; year >= FIRST_YEAR; year--) {
   for (const r of created) if (r.language) counts[r.language] = (counts[r.language] ?? 0) + 1
   const allUsed = year >= FULL_LANGUAGES_FROM
   const languages = allUsed
-    ? allLanguages(year)
+    ? languagesUsed(year)
     : Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([name]) => name)
 
   years.push({
@@ -92,5 +109,8 @@ for (let year = thisYear; year >= FIRST_YEAR; year--) {
   })
 }
 
-writeFileSync("data/github-wrapped.json", JSON.stringify({ user: USER, updated: today, years }, null, 2) + "\n")
+// Leave the file alone when nothing moved, so the scheduled run does not commit a new date every day
+if (JSON.stringify(years) !== JSON.stringify(previous.years)) {
+  writeFileSync("data/github-wrapped.json", JSON.stringify({ user: USER, updated: today, years }, null, 2) + "\n")
+}
 console.table(years.map(({ months, languages, ...y }) => ({ ...y, languages: languages.join(", ") })))

@@ -96,6 +96,9 @@ export function SideNavigation({ sections, activeIndex, onNavigate }: SideNaviga
               </button>
             )
           })}
+          <a href="/devlog" className="flex min-h-10 items-center px-2.5 text-xs font-extrabold tracking-[0.08em] text-accent hover:underline xl:px-3.5">
+            DEVLOG
+          </a>
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -166,6 +169,9 @@ export function SideNavigation({ sections, activeIndex, onNavigate }: SideNaviga
                         <span className="text-[10px] font-bold tracking-widest text-mist">{String(index + 1).padStart(2, "0")}</span>
                       </button>
                     ))}
+                    <a href="/devlog" className="flex w-full items-center border-t border-line-dark px-4 py-3 text-lg font-black tracking-tight text-accent hover:bg-ink-2">
+                      DEVLOG
+                    </a>
                   </motion.nav>
                 </>
               )}

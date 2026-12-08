@@ -109,8 +109,8 @@ export function GithubWrapped() {
         </FadeInStagger>
 
         <p className="mt-6 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
-          Updated {wrapped.updated} · counts from my public GitHub profile · {wrapped.years[0].year} languages include private repos, older years show the top
-          3 from new public repos
+          Updated {wrapped.updated} · counts from my public GitHub profile · languages from 2026 on include private repos, older years show the top 3 from
+          new public repos
         </p>
       </div>
     </section>
