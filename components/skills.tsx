@@ -23,6 +23,8 @@ const stack = [
   ["OAuth & JWT", "security"],
   ["DevOps", "learning"],
   ["Security", "learning"],
+  ["Self-hosted AI agent", "side project"],
+  ["Self-hosted runners", "ci/cd"],
 ]
 
 export function Skills() {

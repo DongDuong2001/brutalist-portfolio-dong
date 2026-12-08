@@ -44,6 +44,13 @@ const events = [
     current: true,
   },
   {
+    when: "06 Dec 2026 – now",
+    title: "Home lab: AI agent & CI runner",
+    detail:
+      "Wrote my own AI agent in Go that runs the Qwen 2.5 model on my PC, with no third-party services, reachable from my laptop. Also self-hosting GitHub Actions for Snippy.",
+    current: true,
+  },
+  {
     when: "07 Dec 2026 – now",
     title: "KeebCraft: Tech Repair Tycoon",
     detail: "Building a mobile game, in development.",
