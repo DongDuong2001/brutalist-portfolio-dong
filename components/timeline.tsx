@@ -12,9 +12,20 @@ const events = [
     detail: "Competed in the national information security contest (Cuộc thi An toàn Thông tin mạng, VNISA).",
   },
   {
+    when: "07 – 22 Sep 2025",
+    title: "Project Contributor · RMIT Neo Culture Tech",
+    detail: "Helped develop Neo Rust Library, the club's Rust project.",
+    links: [{ href: "https://github.com/rmit-nct/neo-rust-library", label: "neo-rust-library" }],
+  },
+  {
     when: "07 Apr – 23 May 2026",
     title: "Capstone A · Project Luvcraft",
     detail: "First half of the graduation project, built for industry partner Project Pluto at RMIT.",
+  },
+  {
+    when: "03 May – 25 Oct 2026",
+    title: "Project Leader · RMIT Neo Culture Tech",
+    detail: "Led the backend of NCT SatEvent, a full-stack event management app built with Next.js, Express and Supabase.",
   },
   {
     when: "15 Jun 2026",
