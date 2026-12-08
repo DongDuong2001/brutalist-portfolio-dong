@@ -91,7 +91,10 @@ export function GithubWrapped() {
                   </dl>
 
                   {item.languages.length > 0 && (
-                    <ul aria-label="Top languages in new public repositories" className="relative mt-auto flex flex-wrap gap-2">
+                    <ul
+                      aria-label={item.allUsed ? "Languages used this year" : "Top languages in new public repositories"}
+                      className="relative mt-auto flex flex-wrap gap-2"
+                    >
                       {item.languages.map((language) => (
                         <li key={language} className="border border-line-dark px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.06em]">
                           {language}
@@ -106,7 +109,8 @@ export function GithubWrapped() {
         </FadeInStagger>
 
         <p className="mt-6 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
-          Public GitHub profile data · updated {wrapped.updated} · languages from new public repositories
+          Updated {wrapped.updated} · counts from my public GitHub profile · {wrapped.years[0].year} languages include private repos, older years show the top
+          3 from new public repos
         </p>
       </div>
     </section>

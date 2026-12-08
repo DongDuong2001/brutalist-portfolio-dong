@@ -4,7 +4,7 @@
   "years": [
     {
       "year": 2026,
-      "total": 7454,
+      "total": 7455,
       "activeDays": 267,
       "longestStreak": 67,
       "bestDay": 201,
@@ -20,14 +20,27 @@
         540,
         1834,
         1341,
-        380
+        381
       ],
       "newRepos": 12,
       "languages": [
         "TypeScript",
+        "Python",
+        "Dart",
+        "Go",
+        "Rust",
+        "HTML",
         "JavaScript",
-        "Svelte"
-      ]
+        "CSS",
+        "GDScript",
+        "Svelte",
+        "Shell",
+        "PLpgSQL",
+        "Java",
+        "Solidity",
+        "Kotlin"
+      ],
+      "allUsed": true
     },
     {
       "year": 2025,
@@ -54,7 +67,8 @@
         "TypeScript",
         "Python",
         "Java"
-      ]
+      ],
+      "allUsed": false
     },
     {
       "year": 2024,
@@ -81,7 +95,8 @@
         "JavaScript",
         "Python",
         "HTML"
-      ]
+      ],
+      "allUsed": false
     },
     {
       "year": 2023,
@@ -104,7 +119,8 @@
         7
       ],
       "newRepos": 0,
-      "languages": []
+      "languages": [],
+      "allUsed": false
     }
   ]
 }
