@@ -7,6 +7,7 @@ import { Manifesto } from "@/components/manifesto"
 import { About } from "@/components/about"
 import { Disciplines } from "@/components/disciplines"
 import { Projects } from "@/components/projects"
+import { GithubWrapped } from "@/components/github-wrapped"
 import { Timeline } from "@/components/timeline"
 import { Education } from "@/components/education"
 import { Contact } from "@/components/contact"
@@ -82,6 +83,7 @@ export default function Home() {
         <Disciplines />
         <Projects />
         <Skills />
+        <GithubWrapped />
         <Timeline />
         <Education />
         <Contact />

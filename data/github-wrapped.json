@@ -1,0 +1,110 @@
+{
+  "user": "DongDuong2001",
+  "updated": "2026-12-08",
+  "years": [
+    {
+      "year": 2026,
+      "total": 7454,
+      "activeDays": 267,
+      "longestStreak": 67,
+      "bestDay": 201,
+      "months": [
+        327,
+        144,
+        413,
+        247,
+        430,
+        452,
+        931,
+        415,
+        540,
+        1834,
+        1341,
+        380
+      ],
+      "newRepos": 12,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Svelte"
+      ]
+    },
+    {
+      "year": 2025,
+      "total": 478,
+      "activeDays": 59,
+      "longestStreak": 8,
+      "bestDay": 78,
+      "months": [
+        0,
+        0,
+        27,
+        3,
+        0,
+        1,
+        0,
+        0,
+        4,
+        78,
+        63,
+        302
+      ],
+      "newRepos": 9,
+      "languages": [
+        "TypeScript",
+        "Python",
+        "Java"
+      ]
+    },
+    {
+      "year": 2024,
+      "total": 88,
+      "activeDays": 28,
+      "longestStreak": 3,
+      "bestDay": 9,
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        12,
+        15,
+        9,
+        44,
+        0,
+        1
+      ],
+      "newRepos": 14,
+      "languages": [
+        "JavaScript",
+        "Python",
+        "HTML"
+      ]
+    },
+    {
+      "year": 2023,
+      "total": 13,
+      "activeDays": 4,
+      "longestStreak": 1,
+      "bestDay": 6,
+      "months": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        7
+      ],
+      "newRepos": 0,
+      "languages": []
+    }
+  ]
+}
