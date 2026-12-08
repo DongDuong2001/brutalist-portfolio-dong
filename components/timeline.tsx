@@ -7,6 +7,11 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal"
 // Dates are as given by me; "current" marks what is still running.
 const events = [
   {
+    when: "May – Aug 2019",
+    title: "Kitchen Crew Member · McDonald's",
+    detail: "Part-time job while studying abroad.",
+  },
+  {
     when: "2023",
     title: "VNISA Information Security Contest",
     detail: "Competed in the national information security contest (Cuộc thi An toàn Thông tin mạng, VNISA).",
@@ -19,7 +24,7 @@ const events = [
   },
   {
     when: "07 Apr – 23 May 2026",
-    title: "Capstone A · Project Luvcraft",
+    title: "Technical Team Lead · Capstone A, Project Luvcraft",
     detail: "First half of the graduation project, built for industry partner Project Pluto at RMIT.",
   },
   {
@@ -35,7 +40,7 @@ const events = [
   },
   {
     when: "29 Jun – 19 Sep 2026",
-    title: "Capstone B · Project Luvcraft",
+    title: "Technical Team Lead · Capstone B, Project Luvcraft",
     detail: "Second half of the graduation project, showcased at the RMIT showcase.",
     links: [{ href: "https://www.rmitvn-showcase.com/nightswatch10f37c09", label: "RMIT showcase" }],
   },
