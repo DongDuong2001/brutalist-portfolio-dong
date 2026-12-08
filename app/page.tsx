@@ -13,6 +13,7 @@ import { Education } from "@/components/education"
 import { Contact } from "@/components/contact"
 import { Skills } from "@/components/skills"
 import { SideNavigation } from "@/components/navigation"
+import { MobileTabBar } from "@/components/mobile-tab-bar"
 import { CommandPalette } from "@/components/command-palette"
 import { Footer } from "@/components/footer"
 
@@ -89,7 +90,12 @@ export default function Home() {
         <Contact />
       </main>
 
-      <Footer />
+      {/* Room under the footer so the floating tab bar never covers its last line */}
+      <div className="pb-24 md:pb-0">
+        <Footer />
+      </div>
+
+      <MobileTabBar activeIndex={activeIndex} onNavigate={navigateTo} />
 
       <CommandPalette sections={sections} onNavigate={navigateTo} />
     </div>
