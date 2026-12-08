@@ -8,6 +8,15 @@ export type DevlogEntry = {
 
 export const devlog: DevlogEntry[] = [
   {
+    date: "2026-12-08",
+    title: "Bigger local model, stable CI/CD for Snippy",
+    body: [
+      "Upgraded my self-hosted AI agent to the Qwen3.8-27B model, currently running with a 32k context.",
+      "Snippy's CI/CD now runs reliably, and I'm moving on to building more features.",
+    ],
+    tags: ["Qwen3.8-27B", "Snippy", "CI/CD"],
+  },
+  {
     date: "2026-12-06",
     title: "Home lab: my own AI agent and CI runner",
     body: [

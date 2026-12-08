@@ -66,7 +66,7 @@ const events = [
     since: "2026-12-06",
     title: "Home lab: AI agent & CI runner",
     detail:
-      "Wrote my own AI agent in Go that runs the Qwen 2.5 model on my PC, with no third-party services, reachable from my laptop. Also self-hosting GitHub Actions for Snippy.",
+      "Wrote my own AI agent in Go that runs the Qwen3.8-27B model on my PC, with no third-party services, reachable from my laptop. Also self-hosting GitHub Actions for Snippy.",
     current: true,
   },
   {
