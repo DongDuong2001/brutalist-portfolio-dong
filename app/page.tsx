@@ -30,7 +30,8 @@ export default function Home() {
   // Track scroll position to update active index
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 120
+      // A reading line 40% down the screen: whatever crosses it is the section being read
+      const scrollPos = window.scrollY + window.innerHeight * 0.4
       for (let i = 0; i < sections.length; i++) {
         const el = document.getElementById(sections[i].id)
         if (el) {

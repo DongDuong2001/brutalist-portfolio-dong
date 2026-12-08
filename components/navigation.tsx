@@ -22,10 +22,11 @@ export function SideNavigation({ sections, activeIndex, onNavigate }: SideNaviga
   const [hidden, setHidden] = useState(false)
   const { scrollY, scrollYProgress } = useScroll()
 
-  // Hide while scrolling down past the hero, show again on any upward scroll
+  // Phones and tablets: hide while scrolling down past the hero, show again on any upward scroll.
+  // Desktop keeps it, so the current section stays visible.
   useMotionValueEvent(scrollY, "change", (current) => {
     const previous = scrollY.getPrevious() ?? 0
-    setHidden(current > previous && current > 160)
+    setHidden(window.innerWidth < 1024 && current > previous && current > 160)
   })
 
   const handleNavigate = (index: number) => {
@@ -63,8 +64,8 @@ export function SideNavigation({ sections, activeIndex, onNavigate }: SideNaviga
           </span>
         </button>
 
-        {/* Desktop: sections always visible, amber underline follows the active one */}
-        <nav aria-label="Sections" className="hidden items-center gap-1 lg:flex">
+        {/* Desktop: numbered file tabs, a red block slides to the section being read */}
+        <nav aria-label="Sections" className="hidden items-center border border-border bg-card p-1 lg:flex">
           {sections.slice(1).map((section, i) => {
             const index = i + 1
             const active = activeIndex === index
@@ -73,19 +74,25 @@ export function SideNavigation({ sections, activeIndex, onNavigate }: SideNaviga
                 key={section.id}
                 type="button"
                 onClick={() => handleNavigate(index)}
-                aria-current={active ? "true" : undefined}
-                className={`relative min-h-11 cursor-pointer px-3 text-xs font-extrabold tracking-[0.08em] transition-colors ${
-                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                aria-current={active ? "location" : undefined}
+                className={`relative min-h-10 cursor-pointer whitespace-nowrap px-2.5 text-xs font-extrabold tracking-[0.08em] transition-colors xl:px-3.5 ${
+                  active ? "text-accent-foreground" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {section.label}
                 {active && (
                   <motion.span
-                    layoutId="nav-underline"
-                    className="absolute inset-x-3 bottom-1.5 h-[3px] rounded-full bg-accent"
+                    layoutId="nav-block"
+                    aria-hidden="true"
+                    className="chamfer absolute inset-0 bg-accent"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
+                <span className="relative inline-flex items-baseline gap-1.5">
+                  <span aria-hidden="true" className="hidden font-mono text-[9px] xl:inline">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {section.label}
+                </span>
               </button>
             )
           })}
