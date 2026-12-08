@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react"
 
+import { Elapsed } from "@/components/ui/elapsed"
 import { FadeInItem, FadeInStagger } from "@/components/ui/fade-in"
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
 
@@ -29,6 +30,7 @@ const events = [
   },
   {
     when: "15 Oct 2026 – now",
+    since: "2026-10-15",
     title: "Backend Developer · LKIOS (remote)",
     detail: "Building H1T MICRO and developing Snippy, an outcome-first mobile video editor.",
     links: [
@@ -45,6 +47,7 @@ const events = [
   },
   {
     when: "06 Dec 2026 – now",
+    since: "2026-12-06",
     title: "Home lab: AI agent & CI runner",
     detail:
       "Wrote my own AI agent in Go that runs the Qwen 2.5 model on my PC, with no third-party services, reachable from my laptop. Also self-hosting GitHub Actions for Snippy.",
@@ -52,6 +55,7 @@ const events = [
   },
   {
     when: "07 Dec 2026 – now",
+    since: "2026-12-07",
     title: "KeebCraft: Tech Repair Tycoon",
     detail: "Building a mobile game, in development.",
     links: [{ href: "/projects/keebcraft-tech-repair-tycoon", label: "KeebCraft" }],
@@ -102,6 +106,7 @@ export function Timeline() {
                     ))}
                   </div>
                 )}
+                {event.since && <Elapsed since={event.since} />}
               </div>
             </FadeInItem>
           ))}
