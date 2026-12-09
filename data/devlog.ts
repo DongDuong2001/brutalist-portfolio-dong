@@ -8,6 +8,17 @@ export type DevlogEntry = {
 
 export const devlog: DevlogEntry[] = [
   {
+    date: "2026-12-09",
+    title: "H1T MICRO: new features and a shop link",
+    body: [
+      "Hào and I just finished a round of new features for H1T MICRO.",
+      "Sample menus from coaches: a coach can send you a full-day menu or share it as a link. You see the complete nutrition breakdown, save it to your Sample days, and get the list of ingredients to prepare.",
+      "Pomodoro focus: timed focus cycles with a Strict or Normal lock mode, focus sounds that also work offline, and 9:16 achievement images you can share.",
+      "The site also now has a link to its shop.",
+    ],
+    tags: ["H1T MICRO", "Nutrition", "Pomodoro"],
+  },
+  {
     date: "2026-12-08",
     title: "Bigger local model, stable CI/CD for Snippy",
     body: [
