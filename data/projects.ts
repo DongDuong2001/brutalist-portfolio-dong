@@ -30,6 +30,11 @@ export type Contributor = {
   github: string
 }
 
+export type ProjectSocial = {
+  label: string
+  url: string
+}
+
 export type Project = {
   title: string
   category: string
@@ -38,6 +43,7 @@ export type Project = {
   tech: string[]
   link: string
   github?: string
+  socials?: ProjectSocial[]
   highlighted?: boolean
   role?: string
   proof?: string
@@ -129,6 +135,10 @@ export const projects: Project[] = [
       "A nutrition and micronutrient platform live at lehongkhanh.vn, co-founded with Hào. I designed the system architecture and technology stack, deployed it to production, and now own the backend as it grows toward 3,000 users.",
     tech: ["Next.js", "Go", "Supabase", "PostgreSQL"],
     link: "https://lehongkhanh.vn",
+    socials: [
+      { label: "YouTube", url: "https://youtube.com/@h1tmicro?si=mf23p2DhqHS2a4iG" },
+      { label: "Facebook", url: "https://www.facebook.com/h1tmicro" },
+    ],
     highlighted: true,
     role: "Co-Founder / Backend Developer",
     proof: "Nearly 3K users",
