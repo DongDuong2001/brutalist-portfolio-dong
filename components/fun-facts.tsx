@@ -40,11 +40,25 @@ const funFacts: FunFact[] = [
       wide: true,
       lightSurface: true,
     },
-    spanClass: "lg:col-span-2",
+    spanClass: "",
     dark: true,
   },
   {
     code: "FF-02",
+    category: "FIA WEC · Endurance",
+    title: "Porsche (919 → 963)",
+    badge: "SINCE 2014",
+    watermark: "963",
+    detail:
+      "Watching FIA WEC since 2014 and backing Porsche from the 919 Hybrid to the 963. Even after their WEC exit, endurance racing still fuels my passion for Race Engineering.",
+    logo: {
+      src: "/logos/porsche.svg",
+      alt: "Porsche crest",
+    },
+    spanClass: "",
+  },
+  {
+    code: "FF-03",
     category: "Club Football",
     title: "FC Bayern Munich",
     badge: "SINCE 2010",
@@ -55,10 +69,11 @@ const funFacts: FunFact[] = [
       src: "/logos/bayern-munich.svg",
       alt: "FC Bayern Munich crest",
     },
-    spanClass: "lg:col-span-2",
+    spanClass: "",
+    dark: true,
   },
   {
-    code: "FF-03",
+    code: "FF-04",
     category: "National Team",
     title: "Germany (Die Mannschaft)",
     badge: "SINCE 2006",
@@ -69,10 +84,10 @@ const funFacts: FunFact[] = [
       src: "/logos/germany-dfb.svg",
       alt: "German Football Association (DFB) logo",
     },
-    spanClass: "lg:col-span-2",
+    spanClass: "",
   },
   {
-    code: "FF-04",
+    code: "FF-05",
     category: "Free Time · Gaming",
     title: "War Thunder",
     badge: "OFF-DUTY",
@@ -83,11 +98,11 @@ const funFacts: FunFact[] = [
       src: "/logos/war-thunder.png",
       alt: "War Thunder logo",
     },
-    spanClass: "sm:col-span-1 lg:col-span-3",
+    spanClass: "",
     dark: true,
   },
   {
-    code: "FF-05",
+    code: "FF-06",
     category: "Free Time · Reading",
     title: "Databases & Algorithms",
     badge: "DEEP DIVES",
@@ -95,7 +110,7 @@ const funFacts: FunFact[] = [
     detail:
       "Reading books on database internals, storage engines, indexing, and algorithms to sharpen how I design real systems.",
     icon: BookOpen,
-    spanClass: "sm:col-span-1 lg:col-span-3",
+    spanClass: "",
   },
 ]
 
@@ -122,7 +137,7 @@ export function FunFacts() {
         </div>
 
         <motion.div
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6"
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
