@@ -5,6 +5,7 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal"
 const socials = [
   { label: "GITHUB", href: "https://github.com/DongDuong2001" },
   { label: "LINKEDIN", href: "https://www.linkedin.com/in/duong-phu-dong/" },
+  { label: "YOUTUBE", href: "https://youtube.com/@duongphudong2001?si=tLe3z25WWROcl2ro" },
   { label: "EMAIL", href: "mailto:dongduong840@gmail.com" },
 ]
 
