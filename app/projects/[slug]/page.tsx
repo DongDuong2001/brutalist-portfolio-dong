@@ -139,6 +139,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   PRIVATE REPOSITORY
                 </span>
               )}
+              {project.socials?.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-xs font-bold uppercase border-2 border-foreground px-4 py-2 hover:bg-foreground hover:text-background transition-colors"
+                >
+                  {social.label} ↗
+                </a>
+              ))}
             </div>
           </div>
         </header>
