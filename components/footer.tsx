@@ -15,6 +15,7 @@ const pages = [
   { label: "SKILLS", href: "#technical-skills" },
   { label: "EDUCATION", href: "#education" },
   { label: "CONTACT", href: "#contact" },
+  { label: "SUPPORT", href: "#support" },
   { label: "DEVLOG", href: "/devlog" },
 ]
 
