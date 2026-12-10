@@ -11,6 +11,7 @@ import { GithubWrapped } from "@/components/github-wrapped"
 import { Timeline } from "@/components/timeline"
 import { Education } from "@/components/education"
 import { Contact } from "@/components/contact"
+import { Support } from "@/components/support"
 import { Skills } from "@/components/skills"
 import { SideNavigation } from "@/components/navigation"
 import { MobileTabBar } from "@/components/mobile-tab-bar"
@@ -88,6 +89,7 @@ export default function Home() {
         <Timeline />
         <Education />
         <Contact />
+        <Support />
       </main>
 
       {/* Room under the footer so the floating tab bar never covers its last line */}
