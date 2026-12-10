@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Heart } from "lucide-react"
 
 import { CountUp } from "@/components/ui/count-up"
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
@@ -139,6 +139,14 @@ export function Hero() {
               ~<CountUp to={3000} /> USERS
             </span>
             <ArrowUpRight className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
+          </motion.a>
+          <motion.a
+            {...enter(0.68, 12)}
+            href="#support"
+            className="chamfer inline-flex min-h-11 items-center gap-2 border border-accent/70 bg-background/90 px-4 text-xs font-extrabold tracking-wider text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            <Heart className="h-3.5 w-3.5" strokeWidth={2.4} aria-hidden="true" />
+            SPONSOR / SUPPORT
           </motion.a>
         </div>
       </div>
