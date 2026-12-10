@@ -10,6 +10,7 @@ import { Projects } from "@/components/projects"
 import { GithubWrapped } from "@/components/github-wrapped"
 import { Timeline } from "@/components/timeline"
 import { Education } from "@/components/education"
+import { FunFacts } from "@/components/fun-facts"
 import { Contact } from "@/components/contact"
 import { Support } from "@/components/support"
 import { Skills } from "@/components/skills"
@@ -88,6 +89,7 @@ export default function Home() {
         <GithubWrapped />
         <Timeline />
         <Education />
+        <FunFacts />
         <Contact />
         <Support />
       </main>
