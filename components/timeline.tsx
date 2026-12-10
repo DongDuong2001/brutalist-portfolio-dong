@@ -51,6 +51,8 @@ const events = [
     detail: "Building H1T MICRO and developing Snippy, an outcome-first mobile video editor.",
     links: [
       { href: "https://lehongkhanh.vn", label: "H1T Micro" },
+      { href: "https://youtube.com/@h1tmicro?si=mf23p2DhqHS2a4iG", label: "H1T Micro YouTube" },
+      { href: "https://www.facebook.com/h1tmicro", label: "H1T Micro Facebook" },
       { href: "/projects/snippy", label: "Snippy" },
     ],
     current: true,
