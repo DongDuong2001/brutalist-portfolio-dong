@@ -112,6 +112,23 @@ const funFacts: FunFact[] = [
     icon: BookOpen,
     spanClass: "",
   },
+  {
+    code: "FF-07",
+    category: "Favorite Character · Inspiration",
+    title: "Arthur Morgan — Red Dead Redemption 2",
+    badge: "VOICED BY ROGER CLARK",
+    watermark: "RDR2",
+    detail:
+      "My all-time favorite and most inspiring game character — brought to life by Roger Clark's unforgettable performance. A masterclass in loyalty, quiet resilience, and choosing to do better when it matters most.",
+    logo: {
+      src: "/logos/rdr2.png",
+      alt: "Red Dead Redemption 2 logo",
+      wide: true,
+      lightSurface: true,
+    },
+    spanClass: "sm:col-span-2 lg:col-span-3",
+    dark: true,
+  },
 ]
 
 export function FunFacts() {
@@ -214,7 +231,7 @@ export function FunFacts() {
                 </h3>
 
                 <p
-                  className={`max-w-[48ch] text-sm leading-relaxed ${
+                  className={`max-w-[68ch] text-sm leading-relaxed ${
                     dark ? "text-[#b9b9be]" : "text-muted-foreground"
                   }`}
                 >
