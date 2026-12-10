@@ -164,6 +164,26 @@ export function Hero() {
           <span className="signal" aria-hidden="true" />
           Growing · ~3K users
         </span>
+        <div className="flex items-center gap-3 border-t border-border pt-2 text-muted-foreground">
+          <a
+            href="https://youtube.com/@h1tmicro?si=mf23p2DhqHS2a4iG"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 hover:text-accent"
+          >
+            YouTube
+            <ArrowUpRight className="h-2.5 w-2.5" strokeWidth={2.5} aria-hidden="true" />
+          </a>
+          <a
+            href="https://www.facebook.com/h1tmicro"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 hover:text-accent"
+          >
+            Facebook
+            <ArrowUpRight className="h-2.5 w-2.5" strokeWidth={2.5} aria-hidden="true" />
+          </a>
+        </div>
       </motion.div>
 
       <motion.div
