@@ -19,16 +19,15 @@ export const storeAssets: StoreAsset[] = [
   {
     code: "ASSET-02",
     title: "Low-Poly Endurance Hypercar Pack — 8 Unique Chassis",
-    subtitle: "Interactive 3D showcase · WEC-inspired endurance prototypes",
+    subtitle: "WEC-inspired endurance hypercar prototypes for indie games",
     description:
-      "A stylized low-poly endurance hypercar pack with 8 unique prototype chassis inspired by modern WEC & Le Mans racing. Includes an interactive in-browser viewer right below so you can inspect the models before downloading.",
+      "A stylized low-poly endurance hypercar pack with 8 unique prototype chassis inspired by modern WEC & Le Mans racing. Clean low-poly topology ready to drop into Unity, Godot, Unreal, or web 3D projects.",
     url: "https://f4p1e.itch.io/low-poly-endurance-hypercar-pack-8-chassis",
-    embedUrl: "https://itch.io/embed-upload/21308193?color=333333",
-    embedWidth: 500,
-    embedHeight: 320,
-    allowFullScreen: true,
+    embedUrl: "https://itch.io/embed/5578585",
+    embedWidth: 552,
+    embedHeight: 167,
     status: "NEW RELEASE",
-    specs: ["8 Unique Chassis", "Low-Poly 3D", "Interactive Preview", "Endurance / WEC"],
+    specs: ["8 Unique Chassis", "Low-Poly 3D", "Game-Ready", "Endurance / WEC"],
     engines: ["Unity", "Godot", "Unreal", "Three.js / WebGL"],
   },
   {
