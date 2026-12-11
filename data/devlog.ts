@@ -8,6 +8,15 @@ export type DevlogEntry = {
 
 export const devlog: DevlogEntry[] = [
   {
+    date: "2026-12-11",
+    title: "H1T MICRO: Admin Dashboard optimization & Vietnam data compliance",
+    body: [
+      "Optimized the H1T MICRO Admin Dashboard to surface user activity streaks and engagement chains clearly for leadership.",
+      "Streamlined how user data is structured and processed so everything stays lean, fast, and compliant with Vietnamese data regulations.",
+    ],
+    tags: ["H1T MICRO", "Admin Dashboard", "Compliance"],
+  },
+  {
     date: "2026-12-09",
     title: "H1T MICRO: new features and a shop link",
     body: [
