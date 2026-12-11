@@ -104,11 +104,11 @@ const funFacts: FunFact[] = [
   {
     code: "FF-06",
     category: "Free Time · Reading",
-    title: "Databases & Algorithms",
-    badge: "DEEP DIVES",
+    title: "Architecture, DBs & Algorithms",
+    badge: "TECHNICAL READS",
     watermark: "CS",
     detail:
-      "Reading books on database internals, storage engines, indexing, and algorithms to sharpen how I design real systems.",
+      "Regularly revisiting \"Clean Architecture: A Craftsman's Guide to Software Structure and Design\" (Robert C. Martin) alongside books on database internals, indexing, and algorithms.",
     icon: BookOpen,
     spanClass: "",
   },
