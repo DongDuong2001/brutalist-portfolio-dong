@@ -125,13 +125,18 @@ export default function StorePage() {
               </div>
 
               <div className="w-full overflow-x-auto lg:w-auto">
-                <div className="mx-auto w-full max-w-[552px] border border-line-dark bg-background/40 p-2">
+                <div
+                  className="mx-auto w-full border border-line-dark bg-background/40 p-2"
+                  style={{ maxWidth: asset.embedWidth + 16 }}
+                >
                   <iframe
                     title={`${asset.title} by DongDuong2001`}
                     src={asset.embedUrl}
                     width={asset.embedWidth}
                     height={asset.embedHeight}
-                    className="block w-full max-w-[552px] border-0"
+                    allowFullScreen={asset.allowFullScreen}
+                    className="block w-full border-0"
+                    style={{ maxWidth: asset.embedWidth }}
                     loading="lazy"
                   >
                     <a href={asset.url}>{asset.title} by DongDuong2001</a>
