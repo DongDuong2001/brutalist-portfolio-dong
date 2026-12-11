@@ -13,6 +13,7 @@ const pages = [
   { label: "HOME", href: "#home" },
   { label: "PROJECTS", href: "#projects" },
   { label: "3D STORE", href: "/store" },
+  { label: "BLOG", href: "/blog" },
   { label: "SKILLS", href: "#technical-skills" },
   { label: "EDUCATION", href: "#education" },
   { label: "CONTACT", href: "#contact" },
