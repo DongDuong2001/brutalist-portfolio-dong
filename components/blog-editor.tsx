@@ -21,6 +21,7 @@ import {
   Quote,
   Send,
   Strikethrough,
+  Table2,
   Upload,
 } from "lucide-react"
 
@@ -265,6 +266,16 @@ export function BlogEditor({ initialCategories }: { initialCategories: string[] 
     { label: "Bullet List", icon: List, action: () => insertAtCursor("\n- ", "", "List item") },
     { label: "Inline Code", icon: Code, action: () => insertAtCursor("`", "`", "code") },
     { label: "Code Block", icon: FileCode, action: () => insertAtCursor("\n```ts\n", "\n```\n", "// code") },
+    {
+      label: "Table",
+      icon: Table2,
+      action: () =>
+        insertAtCursor(
+          "\n| Column A | Column B | Column C |\n| :--- | :--- | :--- |\n| Value 1 | Value 2 | Value 3 |\n",
+          "",
+          "",
+        ),
+    },
     { label: "Link", icon: Link2, action: () => insertAtCursor("[", "](https://example.com)", "link text") },
   ]
 
