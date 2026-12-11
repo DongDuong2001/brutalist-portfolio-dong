@@ -25,6 +25,12 @@ export default function StorePage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
+              href="/blog"
+              className="inline-flex min-h-10 items-center border border-border bg-card px-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
+            >
+              Blog
+            </Link>
+            <Link
               href="/devlog"
               className="inline-flex min-h-10 items-center border border-border bg-card px-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
             >
