@@ -4,9 +4,32 @@ export type DevlogEntry = {
   title: string
   body: string[] // one string per paragraph
   tags?: string[]
+  links?: { label: string; href: string }[]
 }
 
 export const devlog: DevlogEntry[] = [
+  {
+    date: "2026-12-14",
+    title: "H1T MICRO: easier Admin Dashboard and streak fixes",
+    body: [
+      "Optimized the H1T MICRO Admin Dashboard so Mr. Khánh can reach and use it easily.",
+      "Also fixing the streak errors users hit in the app. Two pull requests are waiting for review.",
+    ],
+    tags: ["H1T MICRO", "Admin Dashboard", "Streaks"],
+  },
+  {
+    date: "2026-12-13",
+    title: "Open source: contributing to TaskDesk",
+    body: [
+      "I've been contributing to TaskDesk, an open-source, self-hosted platform for background AI agents.",
+      "My fixes cover crashes, request handling, and Windows and Mac bugs.",
+    ],
+    tags: ["TaskDesk", "Open source"],
+    links: [
+      { label: "TaskDesk repo", href: "https://github.com/taskdeskdev/taskdesk" },
+      { label: "My pull requests", href: "https://github.com/taskdeskdev/taskdesk/pulls?q=is%3Apr+author%3ADongDuong2001" },
+    ],
+  },
   {
     date: "2026-12-11",
     title: "H1T MICRO: Admin Dashboard optimization & Vietnam data compliance",
