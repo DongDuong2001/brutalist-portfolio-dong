@@ -122,6 +122,18 @@ const events: TimelineEvent[] = [
     current: true,
     icon: Gamepad2,
   },
+  {
+    when: "11 Dec 2026 – now",
+    since: "2026-12-11",
+    title: "Open Source Contributor · TaskDesk",
+    detail: "Contributing fixes to an open-source, self-hosted platform for background AI agents.",
+    links: [
+      { href: "https://github.com/taskdeskdev/taskdesk", label: "TaskDesk" },
+      { href: "https://github.com/taskdeskdev/taskdesk/pulls?q=is%3Apr+author%3ADongDuong2001", label: "My PRs" },
+    ],
+    current: true,
+    icon: Code2,
+  },
 ]
 
 type FilterKey = "all" | "active" | "past"
