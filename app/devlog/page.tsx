@@ -43,6 +43,17 @@ export default function DevlogPage() {
                       {paragraph}
                     </p>
                   ))}
+                  {entry.links && (
+                    <ul aria-label="Links" className="mt-2 flex flex-wrap gap-x-5">
+                      {entry.links.map((link) => (
+                        <li key={link.href}>
+                          <a href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-accent hover:underline">
+                            {link.label} ↗
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {entry.tags && (
                     <ul aria-label="Tags" className="mt-4 flex flex-wrap gap-2">
                       {entry.tags.map((tag) => (
