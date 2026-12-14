@@ -1,12 +1,12 @@
 {
   "user": "DongDuong2001",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "years": [
     {
       "year": 2026,
-      "total": 8113,
-      "activeDays": 271,
-      "longestStreak": 68,
+      "total": 8330,
+      "activeDays": 272,
+      "longestStreak": 69,
       "bestDay": 377,
       "months": [
         327,
@@ -20,7 +20,7 @@
         540,
         1834,
         1341,
-        1049
+        1266
       ],
       "newRepos": 11,
       "languages": [
