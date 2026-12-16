@@ -19,6 +19,7 @@ const links: ContactLink[] = [
   { label: "Email", href: "mailto:dongduong840@gmail.com", detail: "Direct message" },
   { label: "Resume", href: "/cv/DuongPhuDong_Resume.pdf", detail: "PDF profile" },
   { label: "GitHub", href: "https://github.com/DongDuong2001", detail: "Public code" },
+  { label: "Credly", href: "https://www.credly.com/users/dong-phu-duong", detail: "Verified certificates" },
   { label: "Unikorn", href: "https://unikorn.vn/u/duong-phu-dong", detail: "Launch profile" },
   { label: "Forg", href: "https://forg.to/@duongphudong", detail: "Product wins" },
   { label: "Product Hunt", href: "https://www.producthunt.com/@duong_phu_dong", detail: "Product community" },
