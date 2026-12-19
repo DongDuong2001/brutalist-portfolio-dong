@@ -9,6 +9,16 @@ export type DevlogEntry = {
 
 export const devlog: DevlogEntry[] = [
   {
+    date: "2026-12-18",
+    title: "H1T MICRO: weekly workout plans and faster Pomodoro",
+    body: [
+      "Weekly sample workout plans: browse sample schedules from coaches and save every session to Your Sessions with one tap.",
+      "Open Pomodoro straight from the Knowledge Forest: tap the Pomodoro button at its top right, or in the Today panel, to get into a focus session faster.",
+    ],
+    tags: ["H1T MICRO", "Workouts", "Pomodoro"],
+    links: [{ label: "H1T MICRO", href: "https://lehongkhanh.vn" }],
+  },
+  {
     date: "2026-12-14",
     title: "H1T MICRO: easier Admin Dashboard and streak fixes",
     body: [
