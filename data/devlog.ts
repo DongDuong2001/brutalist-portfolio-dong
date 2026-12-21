@@ -29,15 +29,15 @@ export const devlog: DevlogEntry[] = [
   },
   {
     date: "2026-12-13",
-    title: "Open source: contributing to TaskDesk",
+    title: "Open source: contributing to DreamShift (formerly TaskDesk)",
     body: [
-      "I've been contributing to TaskDesk, an open-source, self-hosted platform for background AI agents.",
-      "My fixes cover crashes, request handling, and Windows and Mac bugs.",
+      "I've been contributing to DreamShift, formerly TaskDesk, an open-source, self-hosted platform for background AI agents.",
+      "My fixes cover crashes, request handling, and Windows and Mac bugs. 28 pull requests merged so far.",
     ],
-    tags: ["TaskDesk", "Open source"],
+    tags: ["DreamShift", "TaskDesk", "Open source"],
     links: [
-      { label: "TaskDesk repo", href: "https://github.com/taskdeskdev/taskdesk" },
-      { label: "My pull requests", href: "https://github.com/taskdeskdev/taskdesk/pulls?q=is%3Apr+author%3ADongDuong2001" },
+      { label: "DreamShift repo", href: "https://github.com/dreamshiftdev/dreamshift" },
+      { label: "My pull requests", href: "https://github.com/dreamshiftdev/dreamshift/pulls?q=is%3Apr+author%3ADongDuong2001" },
     ],
   },
   {
