@@ -125,11 +125,11 @@ const events: TimelineEvent[] = [
   {
     when: "11 Dec 2026 – now",
     since: "2026-12-11",
-    title: "Open Source Contributor · TaskDesk",
-    detail: "Contributing fixes to an open-source, self-hosted platform for background AI agents.",
+    title: "Open Source Contributor · DreamShift (formerly TaskDesk)",
+    detail: "28 merged pull requests to an open-source, self-hosted platform for background AI agents.",
     links: [
-      { href: "https://github.com/taskdeskdev/taskdesk", label: "TaskDesk" },
-      { href: "https://github.com/taskdeskdev/taskdesk/pulls?q=is%3Apr+author%3ADongDuong2001", label: "My PRs" },
+      { href: "https://github.com/dreamshiftdev/dreamshift", label: "DreamShift" },
+      { href: "https://github.com/dreamshiftdev/dreamshift/pulls?q=is%3Apr+author%3ADongDuong2001", label: "My PRs" },
     ],
     current: true,
     icon: Code2,
