@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 
-import { CREDLY_PROFILE_URL, FALLBACK_CREDLY_BADGES, type CredlyBadge } from "@/data/credly"
+import { CREDLY_PROFILE_URL, FALLBACK_CREDLY_BADGES, withExtraBadges, type CredlyBadge } from "@/data/credly"
 
 export const runtime = "nodejs"
 
@@ -20,7 +20,7 @@ export async function GET() {
     })
 
     if (!response.ok) {
-      return NextResponse.json({ badges: FALLBACK_CREDLY_BADGES, live: false })
+      return NextResponse.json({ badges: withExtraBadges(FALLBACK_CREDLY_BADGES), live: false })
     }
 
     const payload = (await response.json()) as { data?: CredlyRawBadge[] }
@@ -38,11 +38,11 @@ export async function GET() {
       }))
 
     return NextResponse.json(
-      { badges: badges.length > 0 ? badges : FALLBACK_CREDLY_BADGES, live: badges.length > 0 },
+      { badges: withExtraBadges(badges.length > 0 ? badges : FALLBACK_CREDLY_BADGES), live: badges.length > 0 },
       { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } },
     )
   } catch (error) {
     console.error("Failed to fetch Credly badges:", error)
-    return NextResponse.json({ badges: FALLBACK_CREDLY_BADGES, live: false })
+    return NextResponse.json({ badges: withExtraBadges(FALLBACK_CREDLY_BADGES), live: false })
   }
 }
