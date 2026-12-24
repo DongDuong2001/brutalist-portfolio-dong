@@ -45,3 +45,44 @@ export const FALLBACK_CREDLY_BADGES: CredlyBadge[] = [
     verifyUrl: "https://www.credly.com/badges/9b25e2e2-0ef6-4b79-9fe2-1ead099b4701",
   },
 ]
+
+// Certificates issued outside Credly (no public Credly feed), kept in step with LinkedIn.
+const EXTRA_BADGES: CredlyBadge[] = [
+  {
+    id: "d960f60bf0f655efb7f07e849499f3ef",
+    name: "Claude Code in action",
+    issuer: "Claude Academy · Anthropic",
+    issuedAt: "2026-12-16",
+    imageUrl: "",
+    verifyUrl: "https://academy.claude.com/verify/d960f60bf0f655efb7f07e849499f3ef",
+  },
+  {
+    id: "ca75922292247b4f1bd9856ca5785334",
+    name: "Model Context Protocol: Advanced topics",
+    issuer: "Claude Academy · Anthropic",
+    issuedAt: "2026-12-16",
+    imageUrl: "",
+    verifyUrl: "https://academy.claude.com/verify/ca75922292247b4f1bd9856ca5785334",
+  },
+  {
+    id: "f59fb68c67796eccf194cad2c525ff36",
+    name: "Claude on Google Cloud",
+    issuer: "Claude Academy · Anthropic",
+    issuedAt: "2026-12-16",
+    imageUrl: "",
+    verifyUrl: "https://academy.claude.com/verify/f59fb68c67796eccf194cad2c525ff36",
+  },
+  {
+    id: "3U2JW75PDPGZ",
+    name: "Introduction to Artificial Intelligence (AI) (with Honors)",
+    issuer: "IBM · Coursera",
+    issuedAt: "2024-01-01", // LinkedIn shows month only
+    imageUrl: "",
+    verifyUrl: "https://www.coursera.org/account/accomplishments/records/3U2JW75PDPGZ",
+  },
+]
+
+export function withExtraBadges(credly: CredlyBadge[]): CredlyBadge[] {
+  const extras = EXTRA_BADGES.filter((e) => !credly.some((b) => b.id === e.id))
+  return [...credly, ...extras].sort((a, b) => b.issuedAt.localeCompare(a.issuedAt))
+}
