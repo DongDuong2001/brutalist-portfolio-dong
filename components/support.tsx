@@ -1,7 +1,7 @@
 "use client"
 
-import { ArrowUpRight, Coffee, Crown, Heart, HeartHandshake, Wallet } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
+import { siBuymeacoffee, siGithubsponsors, siKofi, siPatreon, siPaypal, type SimpleIcon } from "simple-icons"
 
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
 
@@ -11,7 +11,8 @@ type SponsorChannel = {
   handle: string
   tagline: string
   href: string
-  icon: LucideIcon
+  icon: SimpleIcon
+  color: string // brand colour, lightened where the official one is too dark for the dark card
   featured?: boolean
 }
 
@@ -22,7 +23,8 @@ const channels: SponsorChannel[] = [
     handle: "@DongDuong2001",
     tagline: "Sponsor open-source work",
     href: "https://github.com/sponsors/DongDuong2001",
-    icon: Heart,
+    icon: siGithubsponsors,
+    color: "#EA4AAA",
     featured: true,
   },
   {
@@ -31,7 +33,8 @@ const channels: SponsorChannel[] = [
     handle: "/dongduong2001",
     tagline: "Fuel late-night builds",
     href: "https://buymeacoffee.com/dongduong2001",
-    icon: Coffee,
+    icon: siBuymeacoffee,
+    color: "#FFDD00",
   },
   {
     code: "03",
@@ -39,7 +42,8 @@ const channels: SponsorChannel[] = [
     handle: "/dongphuduong",
     tagline: "Zero-fee one-time tip",
     href: "https://ko-fi.com/dongphuduong",
-    icon: HeartHandshake,
+    icon: siKofi,
+    color: "#FF5E5B",
   },
   {
     code: "04",
@@ -47,7 +51,8 @@ const channels: SponsorChannel[] = [
     handle: "paypal.me/DDuong884",
     tagline: "Direct transfer",
     href: "https://www.paypal.com/paypalme/DDuong884",
-    icon: Wallet,
+    icon: siPaypal,
+    color: "#009CDE",
   },
   {
     code: "05",
@@ -55,7 +60,8 @@ const channels: SponsorChannel[] = [
     handle: "/cw/DongDuong2001",
     tagline: "Ongoing membership",
     href: "https://www.patreon.com/cw/DongDuong2001",
-    icon: Crown,
+    icon: siPatreon,
+    color: "#FF424D",
   },
 ]
 
@@ -83,14 +89,14 @@ export function Support() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {channels.map(({ code, name, handle, tagline, href, icon: Icon, featured }) => (
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {channels.map(({ code, name, handle, tagline, href, icon, color, featured }) => (
             <a
               key={name}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`group relative flex flex-col justify-between gap-7 border bg-ink p-5 text-[#e6edf3] transition-all duration-200 hover:-translate-y-1 hover:border-accent ${
+              className={`group relative flex flex-col justify-between gap-9 border bg-ink p-6 text-[#e6edf3] transition-all duration-200 hover:-translate-y-1 hover:border-accent ${
                 featured
                   ? "border-accent/60 border-t-2 border-t-accent shadow-[0_0_30px_-14px_rgba(255,31,61,0.55)]"
                   : "border-line-dark border-t-2 border-t-accent/40 hover:border-t-accent"
@@ -107,19 +113,21 @@ export function Support() {
                 />
               </div>
 
-              <div className="space-y-2.5">
-                <div className="inline-flex h-10 w-10 items-center justify-center border border-line-dark bg-background/40 text-accent transition-colors group-hover:border-accent/60 group-hover:bg-accent group-hover:text-accent-foreground">
-                  <Icon className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+              <div className="space-y-5">
+                <div className="inline-flex h-10 w-10 items-center justify-center border border-line-dark bg-background/40 transition-colors group-hover:border-accent/60">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill={color} aria-hidden="true">
+                    <path d={icon.path} />
+                  </svg>
                 </div>
                 <div>
                   <h3 className="text-base font-black tracking-tight text-[#e6edf3] group-hover:text-accent transition-colors">
                     {name}
                   </h3>
-                  <p className="mt-1 text-xs leading-snug text-mist">{tagline}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-mist">{tagline}</p>
                 </div>
               </div>
 
-              <span className="truncate border-t border-line-dark pt-3 font-mono text-[10px] font-bold tracking-[0.06em] text-mist group-hover:text-[#e6edf3]">
+              <span className="truncate border-t border-line-dark pt-4 font-mono text-[10px] font-bold tracking-[0.06em] text-mist group-hover:text-[#e6edf3]">
                 {handle}
               </span>
             </a>
