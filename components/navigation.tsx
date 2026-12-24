@@ -212,14 +212,6 @@ export function SideNavigation({ sections, activeIndex, onNavigate }: SideNaviga
                       </button>
                     ))}
                     <a
-                      href="#fun-facts"
-                      onClick={() => setMenuOpen(false)}
-                      className="flex w-full items-center justify-between border-b border-line-dark px-4 py-2.5 text-base font-black tracking-tight transition-colors hover:bg-ink-2"
-                    >
-                      FUN FACTS
-                      <span className="font-mono text-[10px] font-bold tracking-widest text-mist">OFF-DUTY</span>
-                    </a>
-                    <a
                       href="#support"
                       onClick={() => setMenuOpen(false)}
                       className="flex w-full items-center justify-between border-b border-line-dark px-4 py-2.5 text-base font-black tracking-tight transition-colors hover:bg-ink-2"
