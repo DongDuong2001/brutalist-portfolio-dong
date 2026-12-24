@@ -53,7 +53,7 @@ const EXTRA_BADGES: CredlyBadge[] = [
     name: "Claude Code in action",
     issuer: "Claude Academy · Anthropic",
     issuedAt: "2026-12-16",
-    imageUrl: "",
+    imageUrl: "/logos/anthropic.svg",
     verifyUrl: "https://academy.claude.com/verify/d960f60bf0f655efb7f07e849499f3ef",
   },
   {
@@ -61,7 +61,7 @@ const EXTRA_BADGES: CredlyBadge[] = [
     name: "Model Context Protocol: Advanced topics",
     issuer: "Claude Academy · Anthropic",
     issuedAt: "2026-12-16",
-    imageUrl: "",
+    imageUrl: "/logos/anthropic.svg",
     verifyUrl: "https://academy.claude.com/verify/ca75922292247b4f1bd9856ca5785334",
   },
   {
@@ -69,7 +69,7 @@ const EXTRA_BADGES: CredlyBadge[] = [
     name: "Claude on Google Cloud",
     issuer: "Claude Academy · Anthropic",
     issuedAt: "2026-12-16",
-    imageUrl: "",
+    imageUrl: "/logos/anthropic.svg",
     verifyUrl: "https://academy.claude.com/verify/f59fb68c67796eccf194cad2c525ff36",
   },
   {
@@ -77,7 +77,7 @@ const EXTRA_BADGES: CredlyBadge[] = [
     name: "Introduction to Artificial Intelligence (AI) (with Honors)",
     issuer: "IBM · Coursera",
     issuedAt: "2024-01-01", // LinkedIn shows month only
-    imageUrl: "",
+    imageUrl: "/logos/ibm.svg",
     verifyUrl: "https://www.coursera.org/account/accomplishments/records/3U2JW75PDPGZ",
   },
 ]
