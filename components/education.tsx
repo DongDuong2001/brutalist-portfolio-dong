@@ -138,21 +138,21 @@ export function Education() {
             </a>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {badges.map((badge, index) => (
               <a
                 key={badge.id}
                 href={badge.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between gap-5 border border-line-dark border-t-2 border-t-accent/60 bg-ink p-5 text-[#e6edf3] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:border-t-accent"
+                className="group flex flex-col justify-between gap-7 border border-line-dark border-t-2 border-t-accent/60 bg-ink p-6 text-[#e6edf3] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:border-t-accent"
               >
                 <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-mist">
                   <span>CERT-{String(index + 1).padStart(2, "0")}</span>
                   <span>{formatBadgeDate(badge.issuedAt)}</span>
                 </div>
 
-                <div className="flex flex-col items-start gap-4">
+                <div className="flex flex-col items-start gap-5">
                   <div className="flex h-20 w-20 items-center justify-center rounded-xl border border-line-dark bg-background/50 p-2 transition-transform duration-200 group-hover:scale-105">
                     {badge.imageUrl ? (
                       <img
@@ -170,13 +170,13 @@ export function Education() {
                     <h4 className="text-base font-black leading-snug tracking-tight text-[#e6edf3] transition-colors group-hover:text-accent">
                       {badge.name}
                     </h4>
-                    <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-mist">
+                    <p className="mt-2.5 font-mono text-[10px] font-bold uppercase leading-relaxed tracking-[0.08em] text-mist">
                       {badge.issuer}
                     </p>
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1 border-t border-line-dark pt-3 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-accent">
+                <span className="inline-flex items-center gap-1 border-t border-line-dark pt-4 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-accent">
                   Verify credential
                   <ArrowUpRight
                     className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
