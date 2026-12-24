@@ -6,6 +6,7 @@ import { ArrowUpRight, Award, BadgeCheck } from "lucide-react"
 import {
   CREDLY_PROFILE_URL,
   FALLBACK_CREDLY_BADGES,
+  withExtraBadges,
   type CredlyBadge,
 } from "@/data/credly"
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
@@ -43,7 +44,7 @@ function formatBadgeDate(isoDate: string): string {
 }
 
 export function Education() {
-  const [badges, setBadges] = useState<CredlyBadge[]>(FALLBACK_CREDLY_BADGES)
+  const [badges, setBadges] = useState<CredlyBadge[]>(() => withExtraBadges(FALLBACK_CREDLY_BADGES))
 
   useEffect(() => {
     let active = true
@@ -118,7 +119,7 @@ export function Education() {
             <div>
               <span className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
                 <BadgeCheck className="h-3.5 w-3.5" strokeWidth={2.4} aria-hidden="true" />
-                Verified Certifications · Credly ({badges.length})
+                Verified Certifications ({badges.length})
               </span>
               <h3 className="mt-1.5 text-2xl font-black tracking-tight md:text-3xl">
                 CERTIFICATES &amp; BADGES
