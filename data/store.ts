@@ -17,6 +17,20 @@ export const STORE_PROFILE_URL = "https://f4p1e.itch.io"
 
 export const storeAssets: StoreAsset[] = [
   {
+    code: "ASSET-03",
+    title: "Low-Poly Truck Pack — 10 Trucks + 2 Trailers",
+    subtitle: "Low-poly trucks with moving parts and one shared painted texture",
+    description:
+      "10 low-poly trucks and 2 trailers with hand-laid-out UVs, moving parts and one shared 4K painted texture. Dump bed, mixer drum, crane, car-carrier deck and more are separate objects ready to animate, and any tractor can pull any trailer. GLB, FBX and Blender files, with a free City Box Truck demo.",
+    url: "https://f4p1e.itch.io/low-poly-truck-pack",
+    embedUrl: "https://itch.io/embed/5762394",
+    embedWidth: 552,
+    embedHeight: 167,
+    status: "NEW RELEASE",
+    specs: ["10 Trucks + 2 Trailers", "Low-Poly 3D", "Moving Parts", "Free Demo"],
+    engines: ["Godot", "Blender", "GLB / FBX"],
+  },
+  {
     code: "ASSET-02",
     title: "Low-Poly Endurance Hypercar Pack — 8 Unique Chassis",
     subtitle: "WEC-inspired endurance hypercar prototypes for indie games",
@@ -26,7 +40,7 @@ export const storeAssets: StoreAsset[] = [
     embedUrl: "https://itch.io/embed/5578585",
     embedWidth: 552,
     embedHeight: 167,
-    status: "NEW RELEASE",
+    status: "LIVE",
     specs: ["8 Unique Chassis", "Low-Poly 3D", "Game-Ready", "Endurance / WEC"],
     engines: ["Unity", "Godot", "Unreal", "Three.js / WebGL"],
   },
