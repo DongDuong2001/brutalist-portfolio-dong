@@ -9,6 +9,83 @@ export type DevlogEntry = {
 
 export const devlog: DevlogEntry[] = [
   {
+    date: "2026-12-26",
+    title: "Snippy: the server is ready for production",
+    body: [
+      "Snippy, my outcome-first mobile video editor, now has a production-ready server: it runs on several servers behind HTTPS, shares limits and post caps between them, finishes posts under way before it stops, and checks its database in the health check.",
+      "Earlier this week: real numbers and comments from Facebook and Instagram, push notifications for posts that need the owner, and the assistant's runs are gated by session, quota and cost.",
+    ],
+    tags: ["Snippy", "Backend", "Production"],
+  },
+  {
+    date: "2026-12-25",
+    title: "3BCAD v1.5.0: variable fillets and fillet profiles",
+    body: [
+      "Fillets can now follow curved edges and rims, with a choice of profile and radii set by angle.",
+      "Plain fillets and chamfers no longer leave gaps in the mesh. There is also a sample enclosure project that goes from sketch to print file.",
+    ],
+    tags: ["3BCAD", "Rust", "CAD", "Open source"],
+    links: [{ label: "3BCAD on GitHub", href: "https://github.com/Three-Bugs-Studio/3bcad" }],
+  },
+  {
+    date: "2026-12-25",
+    title: "Three Bugs Workspace: paid plans, client approvals and a new look",
+    body: [
+      "Studios can now pay for plans with Paddle: a billing page built around plans, a payment page, prices on the homepage and a refunds page.",
+      "Clients can approve tasks, the dashboard shows waiting tasks, progress and first steps, and the login, register and homepage are redesigned. Also fixed unsaved text, sessions, uploads and the legal pages. The studio site has a Workspace card too.",
+    ],
+    tags: ["Three Bugs Studio", "Workspace", "Open source"],
+    links: [{ label: "Workspace on GitHub", href: "https://github.com/Three-Bugs-Studio/threebugsworkspace" }],
+  },
+  {
+    date: "2026-12-25",
+    title: "H1T MICRO 0.36: course codes and workout weights",
+    body: [
+      "Coaches can see a course code again and change its end day, and a new code now lasts through its whole last day.",
+      "Workouts show the weights from past sessions and start each exercise with its newest weights. Sign-in now uses Cloudflare Turnstile for the captcha, and the forgot-password and magic-link resend flows send their captcha token correctly.",
+    ],
+    tags: ["H1T MICRO", "Courses", "Workouts", "Auth"],
+    links: [{ label: "H1T MICRO", href: "https://lehongkhanh.vn" }],
+  },
+  {
+    date: "2026-12-24",
+    title: "KeebCraft: economy, cartoon style and a main menu",
+    body: [
+      "KeebCraft, my keyboard repair tycoon mobile game, got long-term pacing, shop ranks, a customer queue and prestige, then a cartoon style, a store screen, a main menu and sound settings.",
+      "It also never overwrites a save it cannot open now, and keeps your gems when you start a new game.",
+    ],
+    tags: ["KeebCraft", "Game"],
+  },
+  {
+    date: "2026-12-24",
+    title: "Portfolio: more certificates and real logos",
+    body: [
+      "The certificates section now lists 8 certificates, including three from Claude Academy and IBM's Introduction to AI, with their real Anthropic and IBM logos.",
+      "The Sponsor cards use the real GitHub Sponsors, Buy Me a Coffee, Ko-fi, PayPal and Patreon logos, and I removed the Fun Facts section.",
+    ],
+    tags: ["Portfolio", "Certificates"],
+  },
+  {
+    date: "2026-12-22",
+    title: "DreamShift: 35 merged pull requests",
+    body: [
+      "My DreamShift count is now 35 merged pull requests, up from 28.",
+      "Recent fixes: Bots keep their open cards, Undo after Back to Bots brings the done card back, a pasted OAuth client secret is trimmed, a failed Stop on Android shows its error, and the provider wizard keeps showing the error on Back.",
+    ],
+    tags: ["DreamShift", "Open source"],
+    links: [{ label: "My pull requests", href: "https://github.com/dreamshiftdev/dreamshift/pulls?q=is%3Apr+author%3ADongDuong2001" }],
+  },
+  {
+    date: "2026-12-21",
+    title: "3BCAD v1.4.0: macros, stress analysis and path tracing",
+    body: [
+      "Macros run Rhai scripts that build parts through the feature history. Stress analysis solves linear static stress on a voxel mesh and plots the Von Mises stress.",
+      "Path tracing adds realistic renders of your parts.",
+    ],
+    tags: ["3BCAD", "Rust", "CAD", "Open source"],
+    links: [{ label: "3BCAD releases", href: "https://github.com/Three-Bugs-Studio/3bcad/releases" }],
+  },
+  {
     date: "2026-12-18",
     title: "H1T MICRO: weekly workout plans and faster Pomodoro",
     body: [
