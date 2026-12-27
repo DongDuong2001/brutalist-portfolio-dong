@@ -204,6 +204,31 @@ export const projects: Project[] = [
     },
   },
   {
+    title: "PAPER TIDES",
+    category: "GAME COLLABORATION",
+    year: "Ongoing",
+    description:
+      "I design low-poly 3D assets for Paper Tides, a game by Tín (PaperInTheSea) that is still in development.",
+    tech: ["Blender", "Low-Poly 3D", "Game Assets"],
+    link: "https://paperinthesea.itch.io/paper-tides",
+    highlighted: false,
+    role: "Low-poly 3D artist",
+    proof: "Collaboration with Tín, in development",
+    recruiterTakeaway: "Making game-ready low-poly assets for another developer's game.",
+    stage: "now-building",
+    kpis: {
+      users: "Demo on itch.io",
+      launchTime: "In development",
+      coreImpact: "Low-poly assets for the game",
+      performance: "Game-ready, clean UVs",
+    },
+    caseStudy: {
+      problem: "An indie game needs a consistent set of low-poly 3D assets.",
+      build: "Designing the assets in Blender together with Tín, the game's developer.",
+      result: "The game is still in development; the assets are made as it grows.",
+    },
+  },
+  {
     title: "QMD-TECH",
     category: "E-COMMERCE / WEB APP",
     year: "2026 (Now Building)",
