@@ -72,7 +72,8 @@ for (let year = thisYear; year >= FIRST_YEAR; year--) {
   const dateById = new Map([...html.matchAll(/data-date="([\d-]+)" id="([\w-]+)"/g)].map((m) => [m[2], m[1]]))
   const days = [...html.matchAll(/<tool-tip[^>]*for="([\w-]+)"[^>]*>\s*(No|[\d,]+) contribution/g)]
     .map((m) => [dateById.get(m[1]), m[2] === "No" ? 0 : Number(m[2].replaceAll(",", ""))])
-    .filter(([date]) => date?.startsWith(`${year}`) && date <= today)
+    // no cut-off at today: GitHub draws days in the profile's time zone (Vietnam), already tomorrow in UTC when the run is late
+    .filter(([date]) => date?.startsWith(`${year}`))
     .sort(([a], [b]) => a.localeCompare(b))
 
   const total = days.reduce((sum, [, n]) => sum + n, 0)
