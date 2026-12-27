@@ -1,13 +1,13 @@
 {
   "user": "DongDuong2001",
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "years": [
     {
       "year": 2026,
-      "total": 9248,
-      "activeDays": 275,
-      "longestStreak": 77,
-      "bestDay": 377,
+      "total": 10924,
+      "activeDays": 280,
+      "longestStreak": 82,
+      "bestDay": 764,
       "months": [
         197,
         107,
@@ -20,25 +20,29 @@
         517,
         1831,
         1341,
-        2379
+        4055
       ],
       "newRepos": 11,
       "languages": [
         "TypeScript",
         "Python",
         "Dart",
-        "Go",
-        "Rust",
-        "HTML",
         "JavaScript",
+        "Kotlin",
+        "Rust",
+        "Go",
         "CSS",
+        "HTML",
+        "Shell",
         "GDScript",
         "Svelte",
-        "Shell",
         "PLpgSQL",
         "Java",
-        "Solidity",
-        "Kotlin"
+        "C#",
+        "HCL",
+        "Ruby",
+        "Rhai",
+        "Solidity"
       ],
       "allUsed": true
     },
