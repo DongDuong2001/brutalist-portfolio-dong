@@ -19,6 +19,7 @@ const pages = [
   { label: "CONTACT", href: "#contact" },
   { label: "SUPPORT", href: "#support" },
   { label: "DEVLOG", href: "/devlog" },
+  { label: "REWIND 2026", href: "/rewind" },
 ]
 
 const accentWord = "font-mono font-bold lowercase tracking-[-0.07em] text-accent"
