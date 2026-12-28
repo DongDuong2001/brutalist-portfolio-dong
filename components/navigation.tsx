@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion"
-import { ArrowUpRight, Download, FileText, Heart, MessageSquareText, Store } from "lucide-react"
+import { ArrowUpRight, Download, FileText, Heart, MessageSquareText, RotateCcw, Store } from "lucide-react"
 
 import { DURATION, EASE_OUT } from "@/lib/motion"
 
@@ -24,6 +24,7 @@ const pageLinks = [
   { href: "/store", label: "STORE", mobileLabel: "3D MODEL STORE", icon: Store },
   { href: "/blog", label: "BLOG", mobileLabel: "BLOG & UPDATES", icon: MessageSquareText },
   { href: "/devlog", label: "DEVLOG", mobileLabel: "DEVLOG", icon: FileText },
+  { href: "/rewind", label: "REWIND", mobileLabel: "2026 REWIND", icon: RotateCcw },
 ]
 
 export function SideNavigation({ sections, activeIndex, onNavigate }: SideNavigationProps) {
