@@ -21,12 +21,15 @@ const format = (n: number) => n.toLocaleString("en-US")
 const eyebrow = "font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent"
 const isExternal = (href: string) => href.startsWith("http")
 
+// No longer public online, so they stay out of the rewind.
+const OFFLINE = ["GRAFT", "SLIDEGLINT"]
+
 export default function RewindPage() {
   const year = wrapped.years.find((y) => y.year === 2026) ?? wrapped.years[0]
   const peak = Math.max(...year.months, 1)
   const bestMonth = MONTHS[year.months.indexOf(Math.max(...year.months))]
 
-  const projects2026 = projects.filter((p) => p.year.includes("2026"))
+  const projects2026 = projects.filter((p) => p.year.includes("2026") && !OFFLINE.includes(p.title))
   const wins = projects2026.flatMap((p) => [...(p.awards ?? []), ...(p.award ? [p.award] : [])].map((a) => ({ project: p.title, ...a })))
   const certificates = withExtraBadges(FALLBACK_CREDLY_BADGES).length
 
