@@ -1,7 +1,31 @@
 {
   "user": "DongDuong2001",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "years": [
+    {
+      "year": 2027,
+      "total": 0,
+      "activeDays": 0,
+      "longestStreak": 0,
+      "bestDay": 0,
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "newRepos": 0,
+      "languages": [],
+      "allUsed": true
+    },
     {
       "year": 2026,
       "total": 11107,
